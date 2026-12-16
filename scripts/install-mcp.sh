@@ -40,24 +40,26 @@ echo "Installation complete!"
 echo ""
 echo "Next steps:"
 echo ""
-echo "  1. Add to your MCP client config:"
+echo "  Recommended: skip the local server and add the hosted connector"
+echo "  https://api.cmdbcompass.com in your MCP client, sign in with Google,"
+echo "  then connect ServiceNow at https://cmdbcompass.com/connect (no password)."
+echo ""
+echo "  To run locally instead, add to your MCP client config:"
 echo '     {'
 echo '       "mcpServers": {'
-echo '         "cmdbcompass": {'
+echo '         "cmdb-compass": {'
 echo '           "command": "python",'
 echo '           "args": ["-m", "servicenow_mcp.server"],'
-echo '           "env": {'
-echo '             "SERVICENOW_INSTANCE_URL": "https://your-instance.service-now.com",'
-echo '             "SERVICENOW_USERNAME": "your_username",'
-echo '             "SERVICENOW_PASSWORD": "your_password"'
-echo '           }'
+echo '           "env": { "NEXECUTE_TOKEN": "your_cmdbcompass_access_token" }'
 echo '         }'
 echo '       }'
 echo '     }'
 echo ""
-echo "  Credentials are stored locally in your MCP client config only."
-echo "  They are passed directly to your ServiceNow instance."
+echo "  Get the access token from your CMDB Compass dashboard after connecting"
+echo "  your instance. Basic auth (SERVICENOW_INSTANCE_URL / SERVICENOW_USERNAME /"
+echo "  SERVICENOW_PASSWORD) still works but is blocked for admins on Brazil+"
+echo "  unless they have the snc_basic_auth_api_access role."
 echo ""
-echo "  2. Restart your MCP client and connect to your ServiceNow instance."
+echo "  Restart your MCP client after editing its config."
 echo ""
 echo "  Documentation: https://github.com/cmdbcompass/cmdbcompass"
