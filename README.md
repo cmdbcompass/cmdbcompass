@@ -17,7 +17,7 @@ No passwords, no client secrets, nothing stored in your MCP config.
    Click **Sign in** and use your Google account.
 
 2. **One-time admin step in ServiceNow** (once per instance):
-   - **Brazil or newer:** go to **System OAuth**, register a new **Client ID Metadata Document (CIMD)** client and paste this URL:
+   - **Brazil or newer:** go to **System OAuth → CIMD Clients**, click **New** and paste this URL as the client ID:
 
      ```
      https://auth.cmdbcompass.com/oauth/client-metadata.json
